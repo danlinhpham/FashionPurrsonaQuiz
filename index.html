@@ -74,14 +74,14 @@
 
     <!-- Intro Screen -->
     <section id="intro-view" class="quiz-card p-6 sm:p-8 space-y-6">
-      <div class="space-y-2">
-        <h1 class="font-purrsona text-3xl sm:text-4xl text-black leading-tight tracking-tight">
-          Which Fashion Purrsona Fits You?
-        </h1>
-        <p class="text-sm sm:text-base text-zinc-600 leading-relaxed pt-1">
-          Answer 10 questions across strengths, interests, and real brand scenarios to discover your primary fashion role, strengths you already show, skills to build next, and courses to explore.
-        </p>
-      </div>
+      <div class="space-y-2 text-center">
+  <h1 class="font-purrsona text-3xl sm:text-4xl text-black leading-snug tracking-tight">
+    Which Fashion Purrsona Fits You?
+  </h1>
+  <p class="text-sm sm:text-base text-zinc-600 leading-relaxed pt-1">
+    Answer 10 questions across strengths, interests, and real brand scenarios to discover your primary fashion role, strengths you already show, skills to build next, and courses to explore.
+  </p>
+</div>
 
       <button type="button" onclick="startQuiz()" class="w-full py-3.5 px-5 rounded-xl bg-black hover:bg-zinc-800 text-white font-bold text-sm sm:text-base shadow-sm transition-all active:scale-[0.99] flex items-center justify-center gap-2 group">
         <span>Start Quiz</span>
@@ -112,6 +112,27 @@
           ← Previous Question
         </button>
         <span id="q-selection-hint" class="text-xs text-zinc-500">Select an option</span>
+      </div>
+    </section>
+
+    <!-- Animated Loading Screen -->
+    <section id="loading-view" class="hidden quiz-card p-8 sm:p-12 text-center space-y-6">
+      <div class="w-48 h-48 sm:w-56 sm:h-56 mx-auto rounded-2xl overflow-hidden border border-zinc-200 shadow-sm bg-zinc-50">
+        <!-- You can replace this Giphy URL with any other GIF you like! -->
+        <img 
+          src="https://giphy.com/gifs/cat-loading-mimibarbar-4E4KqxulO9JtRF8s6T" 
+          alt="Calculating fashion persona" 
+          class="w-full h-full object-cover"
+        />
+      </div>
+      <div class="space-y-2">
+        <h2 class="text-xl sm:text-2xl font-black text-black">Curating Your Look...</h2>
+        
+      </div>
+      <div class="flex justify-center items-center gap-1.5 pt-2">
+        <span class="w-2.5 h-2.5 rounded-full accent-yellow-bg animate-bounce" style="animation-delay: 0.1s"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-black animate-bounce" style="animation-delay: 0.2s"></span>
+        <span class="w-2.5 h-2.5 rounded-full accent-yellow-bg animate-bounce" style="animation-delay: 0.3s"></span>
       </div>
     </section>
 
@@ -155,7 +176,7 @@
             <h3 class="text-xs font-black uppercase tracking-wider text-zinc-500 mb-2">
               Build Next
             </h3>
-            <ul id="result-build-next" class="space-y-1.5 text-sm sm:text-base text-zinc-800"></ul>
+            <ul id="result-build-next" class="space-y-1.5 text-xs sm:text-sm text-zinc-800"></ul>
           </div>
         </div>
 
@@ -163,7 +184,7 @@
           <h3 class="text-xs font-black uppercase tracking-wider text-zinc-500 mb-2">
             Recommended Courses
           </h3>
-          <ul id="result-courses-list" class="space-y-2 text-sm sm:text-base text-zinc-800"></ul>
+          <ul id="result-courses-list" class="space-y-2 text-xs sm:text-sm text-zinc-800"></ul>
         </div>
       </div>
 
@@ -185,7 +206,7 @@
             <div>
               <h3 id="secondary-title" class="text-xl font-black text-black"></h3>
               <p id="secondary-quote" class="text-xs sm:text-sm text-zinc-600"></p>
-              <p id="secondary-description" class="text-xs sm:text-sm text-zinc-700 leading-relaxed mt-1"></p>
+              <p id="secondary-description" class="text-s sm:text-sm text-zinc-700 leading-relaxed mt-1"></p>
             </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -195,12 +216,12 @@
             </div>
             <div class="p-3 rounded-xl bg-zinc-50 border border-zinc-200">
               <p class="text-[11px] font-black uppercase tracking-wider text-zinc-500 mb-1.5">Build Next</p>
-              <ul id="secondary-build-next" class="space-y-1 text-sm text-zinc-800"></ul>
+              <ul id="secondary-build-next" class="space-y-1 text-xs text-zinc-800"></ul>
             </div>
           </div>
           <div>
             <p class="text-[11px] font-black uppercase tracking-wider text-zinc-500 mb-1.5">Recommended Courses</p>
-            <ul id="secondary-courses-list" class="space-y-1.5 text-sm text-zinc-800"></ul>
+            <ul id="secondary-courses-list" class="space-y-1.5 text-xs text-zinc-800"></ul>
           </div>
         </div>
       </div>
@@ -219,13 +240,21 @@
       </div>
 
       <!-- Footer Actions -->
-      <div class="flex items-center pb-4">
-        <button type="button" onclick="restartQuiz()" class="w-full py-3.5 px-4 rounded-xl bg-black hover:bg-zinc-800 text-white font-bold text-sm sm:text-base shadow-sm transition-colors text-center">
+      <div class="flex flex-col sm:flex-row items-center gap-3 pb-4">
+        <button type="button" onclick="copyResultSummary()" class="w-full sm:w-1/2 py-3 px-4 rounded-xl border border-zinc-300 bg-white hover:bg-zinc-50 text-black font-bold text-sm transition-colors">
+          <span id="copy-btn-label">Copy Result Summary</span>
+        </button>
+        <button type="button" onclick="restartQuiz()" class="w-full sm:w-1/2 py-3 px-4 rounded-xl bg-black hover:bg-zinc-800 text-white font-bold text-sm shadow-sm transition-colors">
           Retake Quiz
         </button>
       </div>
     </section>
   </main>
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" class="fixed bottom-5 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-black text-[#FAC800] border border-[#FAC800]/30 text-xs font-bold shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+    Notification
+  </div>
 
   <script>
     const archetypes = {
@@ -754,6 +783,9 @@
         caption = "Tie-Breaker";
       } else if (state.view === "question") {
         caption = `Question ${state.questionIndex + 1} of ${totalMain}`;
+      } else if (state.view === "loading") {
+        pct = 100;
+        caption = "Calculating...";
       } else if (state.view === "results") {
         pct = 100;
         caption = "Quiz Completed";
@@ -768,6 +800,7 @@
       state.view = targetView;
       document.getElementById("intro-view").classList.toggle("hidden", targetView !== "intro");
       document.getElementById("question-view").classList.toggle("hidden", targetView !== "question");
+      document.getElementById("loading-view").classList.toggle("hidden", targetView !== "loading");
       document.getElementById("results-view").classList.toggle("hidden", targetView !== "results");
       updateProgress();
     }
@@ -813,7 +846,7 @@
 
           btn.innerHTML = `
             <span class="${badgeClasses}">${opt.key}</span>
-            <span class="text-sm sm:text-base font-medium leading-relaxed">${opt.text}</span>
+            <span class="text-xs sm:text-sm font-medium leading-relaxed">${opt.text}</span>
           `;
           optionsList.appendChild(btn);
         });
@@ -845,7 +878,7 @@
 
           btn.innerHTML = `
             <span class="${badgeClasses}">${letter}</span>
-            <span class="text-sm sm:text-base font-medium leading-relaxed">${text}</span>
+            <span class="text-xs sm:text-sm font-medium leading-relaxed">${text}</span>
           `;
           optionsList.appendChild(btn);
         });
@@ -875,15 +908,22 @@
         enterQuestion(mainQuestions.length - 1, true);
       } else {
         state.tieBreakerChoice = null;
-        renderResultsScreen();
-        showScreen("results");
+        triggerLoadingToResults();
       }
     }
 
     function handleSelectTieBreaker(archKey) {
       state.tieBreakerChoice = archKey;
-      renderResultsScreen();
-      showScreen("results");
+      triggerLoadingToResults();
+    }
+
+    // Handles showing the animated GIF screen for 2.2 seconds
+    function triggerLoadingToResults() {
+      showScreen("loading");
+      setTimeout(() => {
+        renderResultsScreen();
+        showScreen("results");
+      }, 3500);
     }
 
     function handlePreviousQuestion() {
@@ -928,7 +968,7 @@
       const pBuild = document.getElementById("result-build-next");
       pBuild.innerHTML = "";
       primary.buildNext.forEach(item => {
-        pBuild.innerHTML += `<li class="flex items-start gap-1.5"><span class="accent-yellow-text font-black text-base">›</span><span>${item}</span></li>`;
+        pBuild.innerHTML += `<li class="flex items-start gap-1.5"><span class="accent-yellow-text font-black text-sm">›</span><span>${item}</span></li>`;
       });
 
       const pCourses = document.getElementById("result-courses-list");
@@ -1009,6 +1049,53 @@
       const icon = document.getElementById("all-toggle-icon");
       container.classList.toggle("hidden", !state.showAllArchetypes);
       icon.textContent = state.showAllArchetypes ? "−" : "+";
+    }
+
+    function copyResultSummary() {
+      const { scores } = computeScores();
+      const sortedEntries = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+      const primary = archetypes[sortedEntries[0][0]];
+      const secondary = archetypes[sortedEntries[1][0]];
+
+      const summary = [
+        `Fashion Persona Quiz Result`,
+        `Primary Match: ${primary.title} ("${primary.quote}")`,
+        `Secondary Match: ${secondary.title} ("${secondary.quote}")`,
+        `Recommended Courses: ${primary.courses.join(", ")}`
+      ].join("\n");
+
+      const textarea = document.createElement("textarea");
+      textarea.value = summary;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "absolute";
+      textarea.style.left = "-9999px";
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      try {
+        document.execCommand("copy");
+        const label = document.getElementById("copy-btn-label");
+        label.textContent = "Copied!";
+        showToast("Result summary copied to clipboard.");
+        setTimeout(() => {
+          label.textContent = "Copy Result Summary";
+        }, 2000);
+      } catch (err) {
+        showToast("Unable to copy summary.");
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast-banner");
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0");
+      toast.classList.add("opacity-100");
+      setTimeout(() => {
+        toast.classList.remove("opacity-100");
+        toast.classList.add("opacity-0");
+      }, 2200);
     }
 
     function restartQuiz() {
