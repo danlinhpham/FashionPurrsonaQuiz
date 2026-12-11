@@ -155,7 +155,7 @@
             <h3 class="text-xs font-black uppercase tracking-wider text-zinc-500 mb-2">
               Build Next
             </h3>
-            <ul id="result-build-next" class="space-y-1.5 text-xs sm:text-sm text-zinc-800"></ul>
+            <ul id="result-build-next" class="space-y-1.5 text-sm sm:text-base text-zinc-800"></ul>
           </div>
         </div>
 
@@ -163,7 +163,7 @@
           <h3 class="text-xs font-black uppercase tracking-wider text-zinc-500 mb-2">
             Recommended Courses
           </h3>
-          <ul id="result-courses-list" class="space-y-2 text-xs sm:text-sm text-zinc-800"></ul>
+          <ul id="result-courses-list" class="space-y-2 text-sm sm:text-base text-zinc-800"></ul>
         </div>
       </div>
 
@@ -185,7 +185,7 @@
             <div>
               <h3 id="secondary-title" class="text-xl font-black text-black"></h3>
               <p id="secondary-quote" class="text-xs sm:text-sm text-zinc-600"></p>
-              <p id="secondary-description" class="text-s sm:text-sm text-zinc-700 leading-relaxed mt-1"></p>
+              <p id="secondary-description" class="text-xs sm:text-sm text-zinc-700 leading-relaxed mt-1"></p>
             </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -195,12 +195,12 @@
             </div>
             <div class="p-3 rounded-xl bg-zinc-50 border border-zinc-200">
               <p class="text-[11px] font-black uppercase tracking-wider text-zinc-500 mb-1.5">Build Next</p>
-              <ul id="secondary-build-next" class="space-y-1 text-xs text-zinc-800"></ul>
+              <ul id="secondary-build-next" class="space-y-1 text-sm text-zinc-800"></ul>
             </div>
           </div>
           <div>
             <p class="text-[11px] font-black uppercase tracking-wider text-zinc-500 mb-1.5">Recommended Courses</p>
-            <ul id="secondary-courses-list" class="space-y-1.5 text-xs text-zinc-800"></ul>
+            <ul id="secondary-courses-list" class="space-y-1.5 text-sm text-zinc-800"></ul>
           </div>
         </div>
       </div>
@@ -219,21 +219,13 @@
       </div>
 
       <!-- Footer Actions -->
-      <div class="flex flex-col sm:flex-row items-center gap-3 pb-4">
-        <button type="button" onclick="copyResultSummary()" class="w-full sm:w-1/2 py-3 px-4 rounded-xl border border-zinc-300 bg-white hover:bg-zinc-50 text-black font-bold text-sm transition-colors">
-          <span id="copy-btn-label">Copy Result Summary</span>
-        </button>
-        <button type="button" onclick="restartQuiz()" class="w-full sm:w-1/2 py-3 px-4 rounded-xl bg-black hover:bg-zinc-800 text-white font-bold text-sm shadow-sm transition-colors">
+      <div class="flex items-center pb-4">
+        <button type="button" onclick="restartQuiz()" class="w-full py-3.5 px-4 rounded-xl bg-black hover:bg-zinc-800 text-white font-bold text-sm sm:text-base shadow-sm transition-colors text-center">
           Retake Quiz
         </button>
       </div>
     </section>
   </main>
-
-  <!-- Toast Notification -->
-  <div id="toast-banner" class="fixed bottom-5 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-black text-[#FAC800] border border-[#FAC800]/30 text-xs font-bold shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 z-50">
-    Notification
-  </div>
 
   <script>
     const archetypes = {
@@ -821,7 +813,7 @@
 
           btn.innerHTML = `
             <span class="${badgeClasses}">${opt.key}</span>
-            <span class="text-xs sm:text-sm font-medium leading-relaxed">${opt.text}</span>
+            <span class="text-sm sm:text-base font-medium leading-relaxed">${opt.text}</span>
           `;
           optionsList.appendChild(btn);
         });
@@ -853,7 +845,7 @@
 
           btn.innerHTML = `
             <span class="${badgeClasses}">${letter}</span>
-            <span class="text-xs sm:text-sm font-medium leading-relaxed">${text}</span>
+            <span class="text-sm sm:text-base font-medium leading-relaxed">${text}</span>
           `;
           optionsList.appendChild(btn);
         });
@@ -936,7 +928,7 @@
       const pBuild = document.getElementById("result-build-next");
       pBuild.innerHTML = "";
       primary.buildNext.forEach(item => {
-        pBuild.innerHTML += `<li class="flex items-start gap-1.5"><span class="accent-yellow-text font-black text-sm">›</span><span>${item}</span></li>`;
+        pBuild.innerHTML += `<li class="flex items-start gap-1.5"><span class="accent-yellow-text font-black text-base">›</span><span>${item}</span></li>`;
       });
 
       const pCourses = document.getElementById("result-courses-list");
@@ -1017,53 +1009,6 @@
       const icon = document.getElementById("all-toggle-icon");
       container.classList.toggle("hidden", !state.showAllArchetypes);
       icon.textContent = state.showAllArchetypes ? "−" : "+";
-    }
-
-    function copyResultSummary() {
-      const { scores } = computeScores();
-      const sortedEntries = Object.entries(scores).sort((a, b) => b[1] - a[1]);
-      const primary = archetypes[sortedEntries[0][0]];
-      const secondary = archetypes[sortedEntries[1][0]];
-
-      const summary = [
-        `Fashion Persona Quiz Result`,
-        `Primary Match: ${primary.title} ("${primary.quote}")`,
-        `Secondary Match: ${secondary.title} ("${secondary.quote}")`,
-        `Recommended Courses: ${primary.courses.join(", ")}`
-      ].join("\n");
-
-      const textarea = document.createElement("textarea");
-      textarea.value = summary;
-      textarea.setAttribute("readonly", "");
-      textarea.style.position = "absolute";
-      textarea.style.left = "-9999px";
-      document.body.appendChild(textarea);
-      textarea.select();
-
-      try {
-        document.execCommand("copy");
-        const label = document.getElementById("copy-btn-label");
-        label.textContent = "Copied!";
-        showToast("Result summary copied to clipboard.");
-        setTimeout(() => {
-          label.textContent = "Copy Result Summary";
-        }, 2000);
-      } catch (err) {
-        showToast("Unable to copy summary.");
-      } finally {
-        document.body.removeChild(textarea);
-      }
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById("toast-banner");
-      toast.textContent = msg;
-      toast.classList.remove("opacity-0");
-      toast.classList.add("opacity-100");
-      setTimeout(() => {
-        toast.classList.remove("opacity-100");
-        toast.classList.add("opacity-0");
-      }, 2200);
     }
 
     function restartQuiz() {
